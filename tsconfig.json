@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    /* Core Language Settings */
+    "target": "ES2022",                        // modern JS output
+    "module": "NodeNext",                      // required for ES modules
+    "moduleResolution": "NodeNext",            // aligns with ESM import logic
+    "resolveJsonModule": true,
+
+    /* Output & Directory Structure */
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    /* Interop & Compatibility */
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+
+    /* Type Safety */
+    "strict": true,
+    "skipLibCheck": true,
+
+    /* Type Definitions */
+    "typeRoots": [
+      "./node_modules/@types",
+      "./src/types"
+    ]
+  },
+  "include": [
+    "src/**/*",
+    "src/types/**/*.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "**/*.test.ts"
+  ]
+}

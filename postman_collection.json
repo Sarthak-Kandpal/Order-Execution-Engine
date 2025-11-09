@@ -1,0 +1,59 @@
+{
+	"info": {
+		"_postman_id": "a9f5d0a2-a8c6-4d43-9d0a-11112d7c4a91",
+		"name": "DEX Order Engine",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Execute Market Order (WebSocket)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"tokenIn\": \"SOL\",\n  \"tokenOut\": \"USDC\",\n  \"amountIn\": 1.5\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/orders/execute",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"orders",
+						"execute"
+					]
+				},
+				"description": "This request must be sent as a WebSocket request from Postman. \n\n1. Change the URL protocol from `http` to `ws` -> `ws://localhost:3000/api/orders/execute`\n2. Postman will show an error, as it's not a standard WebSocket handshake endpoint. This is expected.\n3. **Go to the `Body` tab, set it to `raw` and `JSON`, and paste your order.**\n4. **Manually change the request type from `GET` to `POST` in the dropdown next to the URL.**\n5. Click `Connect`.\n6. As soon as it connects, Postman sends the `POST` request with its body, upgrading the connection.\n7. You will see the stream of messages in the `Messages` tab.\n\n**Note:** Postman's native WebSocket tool doesn't support custom HTTP methods like POST for the handshake. The method above is a workaround for older Postman versions. \n\n**If using modern Postman:**\n1. Create a new **WebSocket Request** (click `New` > `WebSocket Request`).\n2. Set the URL to `ws://localhost:3000/api/orders/execute`.\n3. **This won't work**, as the handshake requires a `POST`. \n\n**Recommended Tool:** Use `websocat` or a dedicated WebSocket client like Insomnia, which has better support for this custom handshake pattern.\n\n**With Insomnia:**\n1. Create a new `POST` request to `http://localhost:3000/api/orders/execute`.\n2. Add your JSON body.\n3. Right-click the request and choose `Convert to WebSocket`.\n4. Connect. It will send the POST body on connection."
+			},
+			"response": []
+		},
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/health",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"health"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
